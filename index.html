@@ -1784,6 +1784,16 @@ function swGestionApp(app) {
   });
 }
 
+/* ═══ CONSULTATION NOTES (PARENTS) : bascule ExpertPro / E-Miri ═══ */
+function swParentsApp(app) {
+  ['expertpro','emiri'].forEach(a => {
+    const panel = document.getElementById('pa-panel-' + a);
+    const tab = document.getElementById('pa-tab-' + a);
+    if (panel) panel.style.display = (a === app) ? '' : 'none';
+    if (tab) tab.classList.toggle('active', a === app);
+  });
+}
+
 /* Re-render hCaptcha via Web3Forms auto-init (data-captcha="true") */
 
 /* ═══ VISIBILITY HELPER ═══ */
@@ -2548,7 +2558,28 @@ function pageParents(sub) {
         </ul>
       </div>
       <div class="content-box">
-        ${parentsElevesContentBox(activeSub)}
+        ${activeSub==='notes' ? `
+          <h2>Consultation des Notes</h2>
+          <p>Les parents et élèves peuvent consulter les notes et résultats en ligne via le portail sécurisé de l'établissement. Une connexion avec vos identifiants personnels est requise.</p>
+          <div class="s-tag mt3">Applications</div>
+          <div class="cycle-tabs" style="margin-top:1rem;">
+            <button class="cycle-tab active" id="pa-tab-expertpro" onclick="swParentsApp('expertpro')" style="padding:.8rem 1.8rem;">ExpertPro</button>
+            <button class="cycle-tab" id="pa-tab-emiri" onclick="swParentsApp('emiri')" style="padding:.8rem 1.8rem;">E-Miri</button>
+          </div>
+          <div id="pa-panel-expertpro" class="mt2">
+            <p style="font-size:.85rem;color:var(--md);margin-bottom:.8rem;">Application historique de consultation.</p>
+            <div class="info-link-card" onclick="window.open('https://www.expertpro.ci/index.php?adr=index.connexion.etab.inc&esp=PELV','_blank')" style="cursor:pointer;">
+              <span>Accéder à ExpertPro</span>
+              <span class="arrow">→</span>
+            </div>
+          </div>
+          <div id="pa-panel-emiri" class="mt2" style="display:none;">
+            <p style="font-size:.85rem;color:var(--md);margin-bottom:.8rem;">Nouvelle application de consultation.</p>
+            <div class="info-link-card" onclick="window.open('https://miri.snsenon.com/miri/','_blank')" style="cursor:pointer;">
+              <span>Se connecter à E-Miri</span>
+              <span class="arrow">→</span>
+            </div>
+          </div>` : parentsElevesContentBox(activeSub)}
       </div>
     </div>
   </div>
